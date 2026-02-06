@@ -1,0 +1,18 @@
+{
+  "name": "recipe",
+  "version": "1.0.0",
+  "description": "A comprehensive meal planning solution that aggregates recipes from multiple APIs, tracks your pantry inventory, generates personalized weekly meal plans, and creates smart shopping lists.",
+  "main": "ai.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  }
+}

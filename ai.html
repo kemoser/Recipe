@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered cooking assistant with recipe generation, ingredient substitutions, and more">
+    <title>AI Assistant - Recipe Finder Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo">🍳 Recipe Finder Pro</h1>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html">Search</a></li>
+                    <li><a href="pantry.html">Pantry</a></li>
+                    <li><a href="my-recipes.html">My Recipes</a></li>
+                    <li><a href="meal-planner.html">Meal Plan</a></li>
+                    <li><a href="ai.html" class="active">AI Assistant</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="ai-hero">
+            <div class="container">
+                <h2>🤖 AI Cooking Assistant</h2>
+                <p class="hero-subtitle">Powered by artificial intelligence to help you cook smarter</p>
+                
+                <!-- API Key Setup (shown when no key) -->
+                <div class="api-setup-banner" id="apiSetupBanner">
+                    <div class="api-setup-content">
+                        <span>🔑</span>
+                        <div>
+                            <strong>Setup Required:</strong> Enter your AI API key to enable features.
+                            <button class="btn btn-small" onclick="openModal('apiKeyModal')">Configure API Key</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Settings button (shown when key is configured) -->
+                <div class="ai-settings-bar" id="aiSettingsBar" style="display: none;">
+                    <span id="currentProviderDisplay">Provider: OpenAI</span>
+                    <button class="btn btn-small btn-secondary" onclick="openModal('apiKeyModal')">⚙️ Change Settings</button>
+                    <button class="btn btn-small btn-danger" onclick="clearApiKey()">🗑️ Clear Key</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="ai-features">
+            <div class="container">
+                <!-- Feature Grid -->
+                <div class="ai-feature-grid">
+                    
+                    <!-- Recipe Generator -->
+                    <div class="ai-feature-card" id="recipeGenerator">
+                        <div class="feature-icon">🍳</div>
+                        <h3>Recipe Generator</h3>
+                        <p>Create unique recipes from your available ingredients</p>
+                        <div class="feature-input-group">
+                            <label for="generatorIngredients">Enter ingredients (comma-separated):</label>
+                            <textarea id="generatorIngredients" placeholder="chicken, rice, tomatoes, garlic, olive oil..." rows="2"></textarea>
+                            <div class="feature-options">
+                                <select id="generatorCuisine">
+                                    <option value="">Any Cuisine</option>
+                                    <option value="Italian">Italian</option>
+                                    <option value="Mexican">Mexican</option>
+                                    <option value="Asian">Asian</option>
+                                    <option value="Indian">Indian</option>
+                                    <option value="Mediterranean">Mediterranean</option>
+                                    <option value="American">American</option>
+                                </select>
+                                <select id="generatorDiet">
+                                    <option value="">Any Diet</option>
+                                    <option value="vegetarian">Vegetarian</option>
+                                    <option value="vegan">Vegan</option>
+                                    <option value="gluten-free">Gluten Free</option>
+                                    <option value="keto">Keto</option>
+                                    <option value="low-carb">Low Carb</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" onclick="generateRecipe()">✨ Generate Recipe</button>
+                        </div>
+                        <div class="feature-result" id="generatorResult"></div>
+                    </div>
+
+                    <!-- Ingredient Substitutions -->
+                    <div class="ai-feature-card" id="substitutions">
+                        <div class="feature-icon">🔄</div>
+                        <h3>Ingredient Substitutions</h3>
+                        <p>Find alternatives for missing or restricted ingredients</p>
+                        <div class="feature-input-group">
+                            <label for="substituteIngredient">What ingredient do you need to replace?</label>
+                            <input type="text" id="substituteIngredient" placeholder="e.g., eggs, butter, milk...">
+                            <label for="substituteReason">Reason (optional):</label>
+                            <select id="substituteReason">
+                                <option value="">Just need an alternative</option>
+                                <option value="allergy">Food allergy</option>
+                                <option value="vegan">Vegan diet</option>
+                                <option value="unavailable">Don't have it</option>
+                                <option value="healthier">Want healthier option</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="findSubstitution()">🔍 Find Substitutes</button>
+                        </div>
+                        <div class="feature-result" id="substitutionResult"></div>
+                    </div>
+
+                    <!-- Food Image Recognition -->
+                    <div class="ai-feature-card" id="imageRecognition">
+                        <div class="feature-icon">📸</div>
+                        <h3>Food Image Recognition</h3>
+                        <p>Upload a food photo to identify the dish and get the recipe</p>
+                        <div class="feature-input-group">
+                            <div class="image-upload-area" id="imageUploadArea">
+                                <input type="file" id="foodImageInput" accept="image/*" hidden>
+                                <div class="upload-placeholder" onclick="document.getElementById('foodImageInput').click()">
+                                    <span class="upload-icon">📷</span>
+                                    <span>Click to upload or drag & drop</span>
+                                    <span class="upload-hint">Supports: JPG, PNG, WebP</span>
+                                </div>
+                                <img id="imagePreview" class="image-preview" alt="Food preview" style="display: none;">
+                            </div>
+                            <button class="btn btn-primary" onclick="analyzeImage()" id="analyzeImageBtn" disabled>🔍 Identify Dish</button>
+                        </div>
+                        <div class="feature-result" id="imageResult"></div>
+                    </div>
+
+                    <!-- Nutritional Analysis -->
+                    <div class="ai-feature-card" id="nutritionAnalysis">
+                        <div class="feature-icon">🥗</div>
+                        <h3>Nutritional Analysis</h3>
+                        <p>Calculate calories and macros for any recipe or meal</p>
+                        <div class="feature-input-group">
+                            <label for="nutritionInput">Enter ingredients with quantities:</label>
+                            <textarea id="nutritionInput" placeholder="2 cups rice&#10;1 lb chicken breast&#10;2 tbsp olive oil&#10;1 cup broccoli..." rows="4"></textarea>
+                            <button class="btn btn-primary" onclick="analyzeNutrition()">📊 Analyze Nutrition</button>
+                        </div>
+                        <div class="feature-result" id="nutritionResult"></div>
+                    </div>
+
+                    <!-- Recipe Scaling -->
+                    <div class="ai-feature-card" id="recipeScaling">
+                        <div class="feature-icon">📐</div>
+                        <h3>Smart Recipe Scaling</h3>
+                        <p>Scale recipes up or down with intelligent conversions</p>
+                        <div class="feature-input-group">
+                            <label for="scaleRecipe">Paste recipe ingredients:</label>
+                            <textarea id="scaleRecipe" placeholder="2 cups flour&#10;1/2 tsp salt&#10;3 large eggs&#10;1 cup milk..." rows="4"></textarea>
+                            <div class="scale-controls">
+                                <label for="originalServings">Original servings:</label>
+                                <input type="number" id="originalServings" value="4" min="1" max="100">
+                                <label for="targetServings">Target servings:</label>
+                                <input type="number" id="targetServings" value="8" min="1" max="100">
+                            </div>
+                            <button class="btn btn-primary" onclick="scaleRecipe()">📏 Scale Recipe</button>
+                        </div>
+                        <div class="feature-result" id="scaleResult"></div>
+                    </div>
+
+                    <!-- Cooking Chatbot -->
+                    <div class="ai-feature-card ai-feature-card-wide" id="cookingChatbot">
+                        <div class="feature-icon">💬</div>
+                        <h3>Cooking Assistant Chat</h3>
+                        <p>Ask any cooking question and get expert advice</p>
+                        <div class="chat-container">
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="chat-message assistant">
+                                    <div class="message-avatar">🤖</div>
+                                    <div class="message-content">
+                                        Hello! I'm your AI cooking assistant. Ask me anything about cooking, recipes, techniques, or food science. Here are some things I can help with:
+                                        <ul>
+                                            <li>Cooking techniques and tips</li>
+                                            <li>Recipe modifications</li>
+                                            <li>Food safety questions</li>
+                                            <li>Kitchen equipment advice</li>
+                                            <li>Wine and food pairings</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input-area">
+                                <input type="text" id="chatInput" placeholder="Ask a cooking question..." onkeypress="if(event.key==='Enter')sendChatMessage()">
+                                <button class="btn btn-primary" onclick="sendChatMessage()">Send</button>
+                            </div>
+                            <div class="chat-suggestions">
+                                <button class="suggestion-chip" onclick="askSuggestion('How do I know when chicken is fully cooked?')">Chicken doneness</button>
+                                <button class="suggestion-chip" onclick="askSuggestion('What\'s the best way to caramelize onions?')">Caramelize onions</button>
+                                <button class="suggestion-chip" onclick="askSuggestion('How can I make my fried rice less soggy?')">Fried rice tips</button>
+                                <button class="suggestion-chip" onclick="askSuggestion('What temperature should I bake cookies at?')">Cookie baking</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- API Key Modal -->
+    <div class="modal" id="apiKeyModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('apiKeyModal')">&times;</span>
+            <h2>🔑 Configure AI API Key</h2>
+            <p>To use AI features, you need an API key from one of the supported providers:</p>
+            
+            <div class="api-provider-options">
+                <label class="api-provider-option">
+                    <input type="radio" name="aiProvider" value="openai" checked>
+                    <span class="provider-info">
+                        <strong>OpenAI (GPT-4)</strong>
+                        <small>Best overall quality • <a href="https://platform.openai.com/api-keys" target="_blank">Get API Key</a></small>
+                    </span>
+                </label>
+                <label class="api-provider-option">
+                    <input type="radio" name="aiProvider" value="gemini">
+                    <span class="provider-info">
+                        <strong>Google Gemini</strong>
+                        <small>Free tier available • <a href="https://makersuite.google.com/app/apikey" target="_blank">Get API Key</a></small>
+                    </span>
+                </label>
+            </div>
+            
+            <div class="form-group">
+                <label for="aiApiKey">API Key:</label>
+                <input type="password" id="aiApiKey" placeholder="Enter your API key...">
+            </div>
+            
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="saveApiKey()">💾 Save Key</button>
+                <button class="btn btn-secondary" onclick="closeModal('apiKeyModal')">Cancel</button>
+            </div>
+            
+            <p class="api-note">
+                <strong>Note:</strong> Your API key is stored locally in your browser and never sent to our servers.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Recipe Finder Pro. Made with ❤️ for food lovers.</p>
+        </div>
+    </footer>
+
+    <script src="app-core.js"></script>
+    <script src="ai.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete meal planning solution with recipe search, pantry tracking, and meal plans">
+    <title>Recipe Finder Pro - Complete Meal Planning Solution</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo">🍳 Recipe Finder Pro</h1>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="search.html">Search</a></li>
+                    <li><a href="pantry.html">Pantry</a></li>
+                    <li><a href="my-recipes.html">My Recipes</a></li>
+                    <li><a href="meal-planner.html">Meal Plan</a></li>
+                    <li><a href="ai.html">AI Assistant</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Your Complete Meal Planning Solution</h2>
+                <p>Search recipes from multiple sources, track your pantry, and plan your weekly meals</p>
+                <div class="hero-actions">
+                    <a href="search.html" class="btn btn-primary">Find Recipes</a>
+                    <a href="pantry.html" class="btn btn-secondary">Manage Pantry</a>
+                    <a href="meal-planner.html" class="btn btn-accent">Plan Meals</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="about">
+            <div class="container">
+                <h2>About Recipe Finder Pro</h2>
+                <p>Your all-in-one meal planning solution that aggregates recipes from multiple sources, tracks your pantry inventory, and generates smart weekly meal plans with shopping lists!</p>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>🔍 Multi-API Search</h3>
+                        <p>Aggregate recipes from Spoonacular and TheMealDB</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🏺 Pantry Tracking</h3>
+                        <p>Track your ingredients and find recipes you can make</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>📅 Meal Planning</h3>
+                        <p>Generate weekly meal plans with nutritional balance</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🛒 Shopping Lists</h3>
+                        <p>Auto-generate shopping lists from your meal plans</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🎯 Smart Filters</h3>
+                        <p>Advanced dietary and cuisine filters</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>💾 Local Storage</h3>
+                        <p>All your data saved locally in your browser</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Recipe Finder Pro. Powered by Spoonacular API & TheMealDB.</p>
+        </div>
+    </footer>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="recipeModal">&times;</span>
+            <div id="recipeDetail"></div>
+        </div>
+    </div>
+
+    <!-- Shopping List Modal -->
+    <div id="shoppingListModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="shoppingListModal">&times;</span>
+            <div id="shoppingListContent">
+                <h2>🛒 Shopping List</h2>
+                <div id="shoppingListItems"></div>
+                <div class="shopping-actions">
+                    <button class="btn btn-primary" id="printShoppingList" aria-label="Print shopping list">🖨️ Print</button>
+                    <button class="btn btn-secondary" id="copyShoppingList" aria-label="Copy shopping list to clipboard">📋 Copy</button>
+                    <button class="btn btn-accent" id="emailShoppingList" aria-label="Email shopping list">✉️ Email</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app-core.js"></script>
+</body>
+</html>

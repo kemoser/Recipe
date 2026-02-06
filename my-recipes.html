@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create and manage your custom recipes">
+    <title>My Recipes - Recipe Finder Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo">🍳 Recipe Finder Pro</h1>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html">Search</a></li>
+                    <li><a href="pantry.html">Pantry</a></li>
+                    <li><a href="my-recipes.html" class="active">My Recipes</a></li>
+                    <li><a href="meal-planner.html">Meal Plan</a></li>
+                    <li><a href="ai.html">AI Assistant</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="my-recipes-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>My Custom Recipes</h2>
+                    <button class="btn btn-primary" id="addRecipeBtn" aria-label="Add new custom recipe">
+                        ✨ Create New Recipe
+                    </button>
+                </div>
+                <p class="section-description">Create and store your own recipes to include in searches and meal plans</p>
+
+                <div class="recipes-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="customRecipeCount">0</div>
+                        <div class="stat-label">Custom Recipes</div>
+                    </div>
+                </div>
+
+                <div id="customRecipesGrid" class="recipe-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Recipe Finder Pro. Powered by Spoonacular API & TheMealDB.</p>
+        </div>
+    </footer>
+
+    <!-- Add/Edit Recipe Modal -->
+    <div id="recipeFormModal" class="modal">
+        <div class="modal-content recipe-form-modal">
+            <span class="close" data-modal="recipeFormModal">&times;</span>
+            <h2 id="formModalTitle">Create New Recipe</h2>
+            
+            <form id="customRecipeForm" class="custom-recipe-form">
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="recipeTitle">Recipe Name *</label>
+                        <input type="text" id="recipeTitle" required placeholder="e.g., Grandma's Apple Pie">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recipeImage">Image URL</label>
+                        <input type="url" id="recipeImage" placeholder="https://example.com/image.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label for="recipeCategory">Category</label>
+                        <select id="recipeCategory">
+                            <option value="">Select category</option>
+                            <option value="breakfast">Breakfast</option>
+                            <option value="lunch">Lunch</option>
+                            <option value="dinner">Dinner</option>
+                            <option value="dessert">Dessert</option>
+                            <option value="snack">Snack</option>
+                            <option value="appetizer">Appetizer</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recipeTime">Cooking Time (minutes)</label>
+                        <input type="number" id="recipeTime" min="1" placeholder="30">
+                    </div>
+                    <div class="form-group">
+                        <label for="recipeServings">Servings</label>
+                        <input type="number" id="recipeServings" min="1" placeholder="4">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="recipeVegetarian">
+                            Vegetarian
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="recipeVegan">
+                            Vegan
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="recipeGlutenFree">
+                            Gluten-Free
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="recipeIngredients">Ingredients * (one per line)</label>
+                    <textarea id="recipeIngredients" rows="8" required placeholder="2 cups flour&#10;1 cup sugar&#10;3 eggs&#10;1 tsp vanilla extract"></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="recipeInstructions">Instructions *</label>
+                    <textarea id="recipeInstructions" rows="10" required placeholder="1. Preheat oven to 350°F...&#10;2. Mix dry ingredients...&#10;3. Combine wet ingredients..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelRecipeBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Recipe</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="recipeModal">&times;</span>
+            <div id="recipeDetail"></div>
+        </div>
+    </div>
+
+    <script src="app-core.js"></script>
+    <script src="my-recipes.js"></script>
+</body>
+</html>

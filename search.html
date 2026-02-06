@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search and discover recipes from multiple sources">
+    <title>Recipe Search - Recipe Finder Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo">🍳 Recipe Finder Pro</h1>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html" class="active">Search</a></li>
+                    <li><a href="pantry.html">Pantry</a></li>
+                    <li><a href="my-recipes.html">My Recipes</a></li>
+                    <li><a href="meal-planner.html">Meal Plan</a></li>
+                    <li><a href="ai.html">AI Assistant</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="search-section">
+            <div class="container">
+                <h2>Find Your Perfect Recipe</h2>
+                
+                <div class="search-container">
+                    <label for="searchInput" class="visually-hidden">Search for recipes</label>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search for recipes (e.g., pasta, chicken, vegan dessert...)"
+                        class="search-input"
+                        aria-label="Search for recipes by keywords or ingredients"
+                    >
+                    <button class="btn btn-search" id="searchButton" aria-label="Search recipes">
+                        🔍 Search
+                    </button>
+                </div>
+
+                <div class="filters">
+                    <label for="dietFilter" class="visually-hidden">Filter by diet type</label>
+                    <select id="dietFilter" class="filter-select" aria-label="Filter by diet type">
+                        <option value="">All Diets</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                        <option value="gluten-free">Gluten Free</option>
+                        <option value="ketogenic">Ketogenic</option>
+                        <option value="paleo">Paleo</option>
+                    </select>
+
+                    <label for="cuisineFilter" class="visually-hidden">Filter by cuisine</label>
+                    <select id="cuisineFilter" class="filter-select" aria-label="Filter by cuisine">
+                        <option value="">All Cuisines</option>
+                        <option value="italian">Italian</option>
+                        <option value="mexican">Mexican</option>
+                        <option value="chinese">Chinese</option>
+                        <option value="indian">Indian</option>
+                        <option value="thai">Thai</option>
+                        <option value="japanese">Japanese</option>
+                    </select>
+
+                    <label for="maxTimeFilter" class="visually-hidden">Filter by max time</label>
+                    <select id="maxTimeFilter" class="filter-select" aria-label="Filter by maximum cooking time">
+                        <option value="">Any Time</option>
+                        <option value="15">15 minutes</option>
+                        <option value="30">30 minutes</option>
+                        <option value="45">45 minutes</option>
+                        <option value="60">1 hour</option>
+                    </select>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="pantryMode">
+                        Only show recipes I can make
+                    </label>
+                </div>
+
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Searching recipes...</p>
+                </div>
+
+                <div id="results" class="recipe-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Recipe Finder Pro. Powered by Spoonacular API & TheMealDB.</p>
+        </div>
+    </footer>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="recipeModal">&times;</span>
+            <div id="recipeDetail"></div>
+        </div>
+    </div>
+
+    <script src="app-core.js"></script>
+    <script src="search.js"></script>
+</body>
+</html>

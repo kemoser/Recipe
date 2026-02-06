@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your pantry inventory and ingredients">
+    <title>Pantry Management - Recipe Finder Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo">🍳 Recipe Finder Pro</h1>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html">Search</a></li>
+                    <li><a href="pantry.html" class="active">Pantry</a></li>
+                    <li><a href="my-recipes.html">My Recipes</a></li>
+                    <li><a href="meal-planner.html">Meal Plan</a></li>
+                    <li><a href="ai.html">AI Assistant</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="pantry-section">
+            <div class="container">
+                <h2>My Pantry</h2>
+                <p>Track what ingredients you have on hand</p>
+
+                <div class="pantry-form">
+                    <div class="form-input-group">
+                        <label for="ingredientInput" class="visually-hidden">Enter ingredient name</label>
+                        <input 
+                            type="text" 
+                            id="ingredientInput" 
+                            placeholder="Enter ingredient name..."
+                            class="search-input"
+                            aria-label="Enter ingredient name"
+                            autocomplete="off"
+                        >
+                        <div id="ingredientSuggestions" class="ingredient-suggestions"></div>
+                    </div>
+                    <div class="quantity-group">
+                        <label for="quantityInput" class="visually-hidden">Quantity</label>
+                        <input 
+                            type="number" 
+                            id="quantityInput" 
+                            placeholder="Qty"
+                            class="quantity-input"
+                            value="1"
+                            min="0.1"
+                            step="0.1"
+                            aria-label="Quantity"
+                        >
+                        <label for="unitSelect" class="visually-hidden">Unit</label>
+                        <select id="unitSelect" class="unit-select" aria-label="Unit of measurement">
+                            <option value="unit">unit</option>
+                            <option value="can">can</option>
+                            <option value="cup">cup</option>
+                            <option value="tbsp">tbsp</option>
+                            <option value="tsp">tsp</option>
+                            <option value="lb">lb</option>
+                            <option value="oz">oz</option>
+                            <option value="g">g</option>
+                            <option value="kg">kg</option>
+                            <option value="ml">ml</option>
+                            <option value="l">l</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="addIngredientButton" aria-label="Add ingredient to pantry">Add to Pantry</button>
+                </div>
+
+                <div class="pantry-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalIngredients">0</div>
+                        <div class="stat-label">Total Ingredients</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="recipesAvailable">0</div>
+                        <div class="stat-label">Recipes Available</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="lastUpdated">Never</div>
+                        <div class="stat-label">Last Updated</div>
+                    </div>
+                </div>
+
+                <div class="pantry-actions">
+                    <a href="search.html?pantryMode=true" class="btn btn-primary" id="findRecipesBtn">
+                        🔍 Find Recipes With My Ingredients
+                    </a>
+                    <button class="btn btn-secondary" id="clearPantryBtn" aria-label="Clear all pantry items">
+                        Clear Pantry
+                    </button>
+                </div>
+
+                <div id="pantryItems" class="pantry-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Recipe Finder Pro. Powered by Spoonacular API & TheMealDB.</p>
+        </div>
+    </footer>
+
+    <script src="app-core.js"></script>
+    <script src="pantry.js"></script>
+</body>
+</html>

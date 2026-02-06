@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plan your weekly meals and generate shopping lists">
+    <title>Meal Planner - Recipe Finder Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo">🍳 Recipe Finder Pro</h1>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html">Search</a></li>
+                    <li><a href="pantry.html">Pantry</a></li>
+                    <li><a href="my-recipes.html">My Recipes</a></li>
+                    <li><a href="meal-planner.html" class="active">Meal Plan</a></li>
+                    <li><a href="ai.html">AI Assistant</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="meal-planner-section">
+            <div class="container">
+                <h2>Weekly Meal Planner</h2>
+                <p>Generate smart meal plans with nutritional balance and personalized preferences</p>
+
+                <div class="meal-preferences">
+                    <h3>Meal Plan Preferences</h3>
+                    
+                    <div class="preferences-grid">
+                        <div class="preference-group">
+                            <label>Duration</label>
+                            <select id="planDuration" class="filter-select">
+                                <option value="3">3 Days</option>
+                                <option value="7" selected>7 Days</option>
+                                <option value="14">14 Days</option>
+                            </select>
+                        </div>
+
+                        <div class="preference-group">
+                            <label>Target Calories/Day</label>
+                            <input type="number" id="targetCalories" value="2000" min="1200" max="4000" step="100" class="calorie-input">
+                        </div>
+
+                        <div class="preference-group">
+                            <label>Diet Type</label>
+                            <select id="dietPreference" class="filter-select">
+                                <option value="">Any Diet</option>
+                                <option value="vegetarian">Vegetarian</option>
+                                <option value="vegan">Vegan</option>
+                                <option value="gluten-free">Gluten Free</option>
+                                <option value="ketogenic">Ketogenic</option>
+                                <option value="paleo">Paleo</option>
+                            </select>
+                        </div>
+
+                        <div class="preference-group">
+                            <label>Cuisine Preferences</label>
+                            <select id="cuisinePreference" class="filter-select">
+                                <option value="">All Cuisines</option>
+                                <option value="italian">Italian</option>
+                                <option value="mexican">Mexican</option>
+                                <option value="chinese">Chinese</option>
+                                <option value="indian">Indian</option>
+                                <option value="thai">Thai</option>
+                                <option value="japanese">Japanese</option>
+                                <option value="mediterranean">Mediterranean</option>
+                                <option value="american">American</option>
+                                <option value="french">French</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="meal-types-section">
+                        <label class="section-label">Include Meals:</label>
+                        <div class="meal-types-checkboxes">
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="includeBreakfast" checked>
+                                <span>🍳 Breakfast</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="includeLunch" checked>
+                                <span>🥗 Lunch</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="includeDinner" checked>
+                                <span>🍽️ Dinner</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="includeSnack">
+                                <span>🍎 Snack</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="allergens-section">
+                        <label class="section-label">⚠️ Exclude Allergens & Ingredients:</label>
+                        <div class="allergens-grid">
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="excludeDairy" class="allergen-checkbox">
+                                <span>🧀 Dairy</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="excludeEggs" class="allergen-checkbox">
+                                <span>🥚 Eggs</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="excludeNuts" class="allergen-checkbox">
+                                <span>🥜 Nuts</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="excludeSoy" class="allergen-checkbox">
+                                <span>🫘 Soy</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="excludeShellfish" class="allergen-checkbox">
+                                <span>🦐 Shellfish</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="excludeFish" class="allergen-checkbox">
+                                <span>🐟 Fish</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="excludeWheat" class="allergen-checkbox">
+                                <span>🌾 Wheat</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="excludeSesame" class="allergen-checkbox">
+                                <span>🍞 Sesame</span>
+                            </label>
+                        </div>
+                        <div class="custom-exclude-group">
+                            <label for="customExclude">Additional Ingredients to Avoid (comma-separated):</label>
+                            <input 
+                                type="text" 
+                                id="customExclude" 
+                                placeholder="e.g., cilantro, mushrooms, olives"
+                                class="custom-exclude-input"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <div class="meal-plan-actions">
+                    <button class="btn btn-primary" id="generatePlanButton" aria-label="Generate meal plan">✨ Generate Meal Plan</button>
+                    <button class="btn btn-secondary" id="clearPlanButton" aria-label="Clear meal plan">Clear Plan</button>
+                    <button class="btn btn-accent" id="generateShoppingListButton" aria-label="Generate shopping list">🛒 Shopping List</button>
+                </div>
+
+                <div id="mealPlanContainer" class="meal-plan-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Recipe Finder Pro. Powered by Spoonacular API & TheMealDB.</p>
+        </div>
+    </footer>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="recipeModal">&times;</span>
+            <div id="recipeDetail"></div>
+        </div>
+    </div>
+
+    <!-- Shopping List Modal -->
+    <div id="shoppingListModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="shoppingListModal">&times;</span>
+            <div id="shoppingListContent">
+                <h2>🛒 Shopping List</h2>
+                <div id="shoppingListItems"></div>
+                <div class="shopping-actions">
+                    <button class="btn btn-primary" id="printShoppingList" aria-label="Print shopping list">🖨️ Print</button>
+                    <button class="btn btn-secondary" id="copyShoppingList" aria-label="Copy shopping list to clipboard">📋 Copy</button>
+                    <button class="btn btn-accent" id="emailShoppingList" aria-label="Email shopping list">✉️ Email</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app-core.js"></script>
+    <script src="meal-planner.js"></script>
+</body>
+</html>
